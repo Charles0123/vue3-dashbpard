@@ -1,69 +1,72 @@
-/* Dashboard theme */
+/* Dashboard theme — 深色紫藍底、鮮豔強調色 */
 :root {
   --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8fafc;
-  --vt-c-white-mute: #f1f5f9;
+  --vt-c-white-soft: #f1f5f9;
+  --vt-c-white-mute: #e2e8f0;
 
   --vt-c-black: #0f172a;
   --vt-c-black-soft: #1e293b;
   --vt-c-black-mute: #334155;
 
-  --vt-c-indigo: #1e293b;
-  --accent: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-muted: rgba(99, 102, 241, 0.12);
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-muted: rgba(129, 140, 248, 0.2);
 
   --vt-c-divider-light-1: rgba(30, 41, 59, 0.15);
   --vt-c-divider-light-2: rgba(30, 41, 59, 0.08);
-  --vt-c-divider-dark-1: rgba(248, 250, 252, 0.2);
-  --vt-c-divider-dark-2: rgba(248, 250, 252, 0.1);
+  --vt-c-divider-dark-1: rgba(248, 250, 252, 0.15);
+  --vt-c-divider-dark-2: rgba(248, 250, 252, 0.08);
 
   --vt-c-text-light-1: #0f172a;
   --vt-c-text-light-2: #475569;
   --vt-c-text-dark-1: #f8fafc;
   --vt-c-text-dark-2: #94a3b8;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
   --radius: 12px;
   --radius-sm: 8px;
 }
 
-/* semantic color variables */
+/* 預設：深色儀表板 */
 :root {
-  --color-background: #f8fafc;
-  --color-background-soft: var(--vt-c-white-soft);
-  --color-background-mute: var(--vt-c-white-mute);
-  --color-surface: var(--vt-c-white);
+  --color-background: #1e1b4b;
+  --color-background-soft: #252044;
+  --color-background-mute: #312e81;
 
-  --color-border: var(--vt-c-divider-light-2);
-  --color-border-hover: var(--vt-c-divider-light-1);
+  --color-surface: #2d2a54;
+  --header-bg: #252044;
+  --sidebar-bg: #1a1744;
+  --sidebar-hover: rgba(129, 140, 248, 0.15);
 
-  --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
-  --color-text-muted: var(--vt-c-text-light-2);
+  --color-border: var(--vt-c-divider-dark-2);
+  --color-border-hover: var(--vt-c-divider-dark-1);
 
+  --color-heading: var(--vt-c-text-dark-1);
+  --color-text: var(--vt-c-text-dark-1);
+  --color-text-muted: var(--vt-c-text-dark-2);
+
+  --chart-bg: #f1f5f9;
   --section-gap: 2rem;
 }
 
-@media (prefers-color-scheme: dark) {
+/* 淺色模式（可選） */
+@media (prefers-color-scheme: light) {
   :root {
-    --color-background: #0f172a;
-    --color-background-soft: #1e293b;
-    --color-background-mute: #334155;
-    --color-surface: var(--vt-c-black-soft);
-
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
-    --color-text-muted: var(--vt-c-text-dark-2);
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.15);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.15);
+    --color-background: #f8fafc;
+    --color-background-soft: #f1f5f9;
+    --color-background-mute: #e2e8f0;
+    --color-surface: #ffffff;
+    --header-bg: #ffffff;
+    --sidebar-bg: #f1f5f9;
+    --sidebar-hover: rgba(30, 41, 59, 0.08);
+    --color-border: var(--vt-c-divider-light-2);
+    --color-border-hover: var(--vt-c-divider-light-1);
+    --color-heading: var(--vt-c-text-light-1);
+    --color-text: var(--vt-c-text-light-1);
+    --color-text-muted: var(--vt-c-text-light-2);
+    --chart-bg: #ffffff;
   }
 }
 

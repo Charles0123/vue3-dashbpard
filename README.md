@@ -1,107 +1,108 @@
 # vue3-dashboard
 
-This template should help get you started developing with Vue 3 in Vite.
+製程儀表板專案：整合任務管理（Kanban）、數據分析圖表與右側資訊面板，採用 Vue 3 + Vite + Vue Router + ECharts。
 
-## Recommended IDE Setup
+## 功能概覽
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **儀表板**：首頁呈現數據分析（財務／生產稼動／研發等指標，長條圖、折線圖、圓餅圖切換）
+- **任務管理**：Kanban 四欄（DRAFT → IN PROGRESS → EDITING → DONE），支援拖曳移動任務，製程常用任務描述
+- **右側面板**：用戶頭像區、COMPLETED TASKS 長條圖、EFFICIENCY 環圖、PLAN 行程列表
+- **頂部導航**：Pricing（方案與定價）、About（關於我們）、Language（語言設定）、Conditions（條款與條件）完整頁面與路由
 
-## Recommended Browser Setup
+## 技術棧
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue 3、Vite、Vue Router
+- ECharts（圖表）
+- 深色／淺色主題（CSS 變數）、響應式版面
 
-## Customize configuration
+## 建議開發環境
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar)（請停用 Vetur）
+- 瀏覽器安裝 [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
 
-## Project Setup
+## 專案設定
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 開發（熱重載）
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+### 建置正式版
 
 ```sh
 npm run build
 ```
 
+### 預覽正式版
 
-#資料夾結構圖
+```sh
+npm run preview
+```
+
+更多 Vite 設定可參考 [Vite Configuration Reference](https://vite.dev/config/)。
+
+---
+
+## 資料夾結構
+
+```
 src/
+├── assets/                 # 全域樣式與靜態資源
+│   ├── base.css            # 主題變數、深色／淺色
+│   └── main.css
 ├── components/
-│   ├── Business/
-│   │   ├── MetricSelector.vue  (指標選擇器)
-│   │   └── ChartTypeSwitcher.vue (圖表類型切換)
 │   ├── Common/
-│   │   └── BaseEChart.vue      (封裝 ECharts 的通用組件)
+│   │   └── BaseEChart.vue   # 封裝 ECharts 的通用圖表元件
+│   ├── Kanban/
+│   │   ├── KanbanCard.vue   # 單一任務卡片（子任務、進度、審核、操作鈕）
+│   │   └── KanbanColumn.vue # 單一欄位（DRAFT / IN PROGRESS / EDITING / DONE）
+│   ├── Layout/
+│   │   ├── AppHeader.vue    # 頂部：麵包屑、頁標題、Pricing/About/Language/Conditions
+│   │   ├── AppLayout.vue   # 整體版型：側邊欄 + 主內容 + 右側面板
+│   │   ├── AppSidebar.vue  # 左側圖示導航（儀表板、任務、數據分析）
+│   │   └── RightPanel.vue   # 右側：頭像、Completed tasks、Efficiency、Plan
+│   └── icons/              # 圖示元件（可選用）
 ├── composables/
-│   └── useChartResize.js       (處理視窗響應式 hook)
-├── views/
-│   ├── DashboardLayout.vue     (主版型)
-│   ├── AnalysisView.vue        (主要分析頁面)
-├── stores/
-│   └── dashboardStore.js       (資料流中心)
+│   └── useChartResize.js   # 圖表 resize 用 hook
+├── router/
+│   └── index.js            # 路由：/、/tasks、/analysis、/pricing、/about、/language、/conditions
 ├── utils/
-    └── chartHelpers.js
+│   ├── chartHelpers.js     # 儀表板圖表資料與 ECharts option（財務／生產／研發）
+│   ├── kanbanData.js       # Kanban 欄位定義與任務假資料（製程任務）
+│   ├── rightPanelData.js   # 右側面板假資料（用戶、Completed、Efficiency、Plan）
+│   └── rightPanelCharts.js # 右側長條圖與環圖 ECharts option
+├── views/
+│   ├── AnalysisView.vue    # 數據分析頁（指標＋圖表類型篩選）
+│   ├── DashboardView.vue   # 首頁儀表板（內嵌 AnalysisView）
+│   ├── TasksView.vue       # 任務管理頁（Kanban 四欄＋拖曳）
+│   ├── PricingView.vue     # 方案與定價
+│   ├── AboutView.vue       # 關於我們
+│   ├── LanguageView.vue    # 語言設定
+│   └── ConditionsView.vue  # 條款與條件
+├── App.vue
+├── main.js
+└── vite-env.d.ts
+```
 
-#指標 (Metrics) 與 圖表 (Charts) 對照設計  
+## 路由一覽
 
-類別 A：財務與會計 (Finance & Accounting)
-指標 1：營收與淨利趨勢 (Revenue vs Net Profit)
+| 路徑 | 說明 |
+|------|------|
+| `/` | 儀表板（數據分析圖表） |
+| `/tasks` | 任務管理（Kanban） |
+| `/analysis` | 數據分析（同儀表板內容） |
+| `/pricing` | 方案與定價 |
+| `/about` | 關於我們 |
+| `/language` | 語言設定 |
+| `/conditions` | 條款與條件 |
 
-數據特性： 時間序列、雙軸對比。
+## 資料與擴充
 
-推薦圖表： 混合圖 (Mix Line & Bar)。柱狀圖表示營收，折線圖表示淨利率。
-
-指標 2：成本結構分析 (Cost Structure)
-
-數據特性： 部分佔整體。
-
-推薦圖表： 南丁格爾玫瑰圖 (Nightingale Rose Chart) 或 環形圖 (Doughnut Chart)。
-
-類別 B：生產與製造 (Production - 你提到的重點)
-指標 3：設備稼動率 (OEE - Overall Equipment Effectiveness)
-
-數據特性： 單一數值與目標值的差距 (0-100%)。
-
-推薦圖表： 儀表板 (Gauge Chart)。這非常有視覺衝擊力，可以做三個儀表分別顯示「可用性」、「性能」、「品質」。
-
-指標 4：生產良率與缺陷分析 (Yield Rate & Defect Types)
-
-數據特性： 類別比較。
-
-推薦圖表： 堆疊柱狀圖 (Stacked Bar) 或 樹狀圖 (Treemap) (用來顯示哪種缺陷佔比最大)。
-
-類別 C：研發與專案 (R&D)
-指標 5：研發完成度與燃盡圖 (Sprint Burn-down)
-
-數據特性： 隨時間遞減或累積。
-
-推薦圖表： 階梯折線圖 (Step Line Chart) 或 甘特圖 (Custom Profile for Gantt)。
-
-指標 6：技術債與代碼品質 (Tech Debt)
-
-數據特性： 多維度能力評估。
-
-推薦圖表： 雷達圖 (Radar Chart)。維度包含：測試覆蓋率、複雜度、Bug 數量、文檔完整性等。
-
-類別 D：補強領域 (Supplement)
-指標 7 (銷售)：銷售漏斗 (Sales Pipeline)
-
-推薦圖表： 漏斗圖 (Funnel Chart)。從「潛在客戶」到「成交」的轉化率。
-
-指標 8 (人資)：員工流動與滿意度
-
-推薦圖表： 散點圖 (Scatter Plot) 或 氣泡圖 (Bubble Chart)。X軸為工時，Y軸為滿意度，氣泡大小為績效。
+- 圖表資料：`src/utils/chartHelpers.js`、`src/utils/rightPanelData.js`、`src/utils/rightPanelCharts.js`
+- Kanban 任務：`src/utils/kanbanData.js` 的 `getInitialTasks()`，可改為呼叫 API
+- 主題與樣式：`src/assets/base.css` 的 CSS 變數（深色預設，依 `prefers-color-scheme` 切淺色）
