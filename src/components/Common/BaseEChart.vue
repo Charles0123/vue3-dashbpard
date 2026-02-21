@@ -55,15 +55,17 @@
   </script>
   
   <style scoped>
-  /* 2. 關鍵 CSS：一定要有高度！ */
-  .chart-wrapper {
-    width: 100%;
-    height: 400px; /* 先寫死 400px 確保能看到 */
-    border: 1px dashed #ccc; /* 加個虛線框，讓你知道它在哪 */
-  }
-  
-  .echart-container {
-    width: 100%;
-    height: 100%;
-  }
-  </style>
+.chart-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border-radius: var(--radius-sm);
+  background: var(--color-background-mute);
+}
+
+.echart-container {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+</style>

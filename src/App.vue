@@ -3,43 +3,53 @@ import AnalysisView from '@/views/AnalysisView.vue'
 </script>
 
 <template>
-  <div id="app">
-    <header>
-      <div class="wrapper">
-        <h1>儀表板</h1>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-inner">
+        <h1 class="app-title">儀表板</h1>
+        <p class="app-subtitle">數據分析與圖表檢視</p>
       </div>
     </header>
-    <main>
+    <main class="app-main">
       <AnalysisView />
     </main>
   </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.app {
+  min-height: 100vh;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.app-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.25rem 0;
+  margin-bottom: var(--section-gap);
+  box-shadow: var(--shadow-sm);
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem 0;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.app-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.app-main {
+  padding: 0;
 }
 </style>

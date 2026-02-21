@@ -24,10 +24,22 @@ export const rndData = {
   type: "rnd",
 };
 
+// 圖表內文字用色（顯眼、對比高）
+const CHART_TITLE_COLOR = "#ffffff";
+const AXIS_LABEL_COLOR = "#d6d9de";
+
 // D. 圖表配置產生器
 export function getChartOption(data, chartType) {
   const baseOption = {
-    title: { text: data.title, left: "center" },
+    title: {
+      text: data.title,
+      left: "center",
+      textStyle: {
+        color: CHART_TITLE_COLOR,
+        fontSize: 16,
+        fontWeight: "bold",
+      },
+    },
     tooltip: { trigger: chartType === "pie" ? "item" : "axis" },
     grid: { left: "3%", right: "4%", bottom: "3%", containLabel: true },
     color: ["#5470c6", "#91cc75", "#fac858", "#ee6666", "#73c0de"],
@@ -38,8 +50,16 @@ export function getChartOption(data, chartType) {
     case "line":
       return {
         ...baseOption,
-        xAxis: { type: "category", data: data.categories },
-        yAxis: { type: "value" },
+        xAxis: {
+          type: "category",
+          data: data.categories,
+          axisLabel: { color: AXIS_LABEL_COLOR, fontSize: 12 },
+        },
+        yAxis: {
+          type: "value",
+          axisLabel: { color: AXIS_LABEL_COLOR, fontSize: 12 },
+          splitLine: { lineStyle: { color: "#e2e8f0" } },
+        },
         series: [
           {
             name: "數值",
